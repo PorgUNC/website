@@ -1,14 +1,14 @@
 import { CollectionConfig } from 'payload'
 
 import admin from '@/collections/Users/access/admin'
-import user from '@/collections/Users/access/user'
 import nobody from '@/collections/Users/access/nobody'
+import { authenticated } from '@/access/authenticated'
 
 export const Users: CollectionConfig = {
   slug: 'users',
   access: {
     create: nobody,
-    read: user,
+    read: authenticated,
     update: admin,
     delete: admin,
   },

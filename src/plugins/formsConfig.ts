@@ -5,10 +5,10 @@ import { BlocksFeature, FixedToolbarFeature, HeadingFeature, InlineToolbarFeatur
 import { Banner } from '@/blocks/Banner/config'
 import { Code } from '@/blocks/Code/config'
 import { MediaBlock } from '@/blocks/MediaBlock/config'
-import user from '@/collections/Users/access/user'
 import nobody from '@/collections/Users/access/nobody'
 import executive from '@/collections/Users/access/executive'
 import { generateTotpSecret } from '@/lib/totp'
+import { authenticated } from '@/access/authenticated'
 
 export const formsConfig = formBuilderPlugin({
   fields: {
@@ -105,7 +105,7 @@ export const formsConfig = formBuilderPlugin({
   },
   formSubmissionOverrides: {
     access: {
-      read: user,
+      read: authenticated,
       update: nobody,
       create: nobody,
       delete: executive,
@@ -116,7 +116,7 @@ export const formsConfig = formBuilderPlugin({
   },
   formOverrides: {
     access: {
-      read: user,
+      read: authenticated,
       update: executive,
       create: executive,
       delete: executive,
